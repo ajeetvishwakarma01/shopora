@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shopora - Shop everything you love in one place.">
+  <title>Shopora - Online Shopping Marketplace</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Announcement -->
+  <div class="announcement">
+    ✨ Welcome to Shopora – Everything you love, in one place!
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="#" class="logo">Shop<span>ora</span><small>.</small></a>
+
+    <div class="search-box">
+      <input type="search" id="searchInput"
+        placeholder="Search products, brands and more...">
+      <button id="searchBtn" aria-label="Search">⌕</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="header-btn" id="accountBtn">♙ <span>Account</span></button>
+      <button class="header-btn" id="wishlistBtn">♡ <span>Wishlist</span></button>
+      <button class="header-btn cart-btn" id="cartBtn">
+        🛒 <span>Cart</span>
+        <b id="cartCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">All Products</a>
+      <a href="#offers">Offers</a>
+      <a href="#seller">Become a Seller</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="hero-tag">YOUR ONLINE MARKETPLACE</span>
+        <h1>Discover More.<br><span>Shop Smarter.</span></h1>
+        <p>Find everything you love, from fashion to electronics, all in one place.</p>
+        <a href="#products" class="primary-btn">Explore Products →</a>
+      </div>
+      <div class="hero-art">
+        <div class="hero-circle">🛍️</div>
+        <div class="floating-card">✨ Best Deals</div>
+        <div class="floating-card second-card">💜 Happy Shopping</div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+      <div>🚚 <span><b>Easy Delivery</b><small>Convenient shopping</small></span></div>
+      <div>🔒 <span><b>Secure Shopping</b><small>Shop with confidence</small></span></div>
+      <div>🏪 <span><b>Multiple Sellers</b><small>More choices for you</small></span></div>
+      <div>💬 <span><b>Customer Support</b><small>We're here to help</small></span></div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE SHOPORA</span>
+          <h2>Shop by Category</h2>
+        </div>
+      </div>
+      <div class="categories-grid" id="categoriesGrid">
+        <button class="category-card active" data-category="All">
+          <span>🛍️</span><b>All</b>
+        </button>
+        <button class="category-card" data-category="Fashion">
+          <span>👕</span><b>Fashion</b>
+        </button>
+        <button class="category-card" data-category="Electronics">
+          <span>📱</span><b>Electronics</b>
+        </button>
+        <button class="category-card" data-category="Home">
+          <span>🏠</span><b>Home</b>
+        </button>
+        <button class="category-card" data-category="Beauty">
+          <span>✨</span><b>Beauty</b>
+        </button>
+        <button class="category-card" data-category="Toys">
+          <span>🧸</span><b>Toys</b>
+        </button>
+        <button class="category-card" data-category="Sports">
+          <span>⚽</span><b>Sports</b>
+        </button>
+        <button class="category-card" data-category="Books">
+          <span>📚</span><b>Books</b>
+        </button>
+      </div>
+    </section>
+
+    <!-- Offers -->
+    <section class="offer-banner" id="offers">
+      <div>
+        <span>SHOPORA SPECIAL</span>
+        <h2>Great Products.<br>Great Choices.</h2>
+        <p>Explore exciting products and discover your favorites.</p>
+        <a href="#products">Shop Now →</a>
+      </div>
+      <div class="offer-emoji">🎁</div>
+    </section>
+
+    <!-- Products -->
+    <section class="section" id="products">
+      <div class="section-heading product-heading">
+        <div>
+          <span class="eyebrow">HANDPICKED FOR YOU</span>
+          <h2>Explore Products</h2>
+          <p id="productSubtitle">Discover our collection</p>
+        </div>
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="default">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+      <p id="emptyMessage" class="empty-message" hidden>
+        No products found. Try another search.
+      </p>
+    </section>
+
+    <!-- Seller Banner -->
+    <section class="seller-banner" id="seller">
+      <div>
+        <span class="eyebrow">GROW WITH SHOPORA</span>
+        <h2>Have Products to Sell?</h2>
+        <p>Join our marketplace and showcase your products to customers.</p>
+        <button class="primary-btn" id="sellerBtn">Become a Seller →</button>
+      </div>
+      <div class="seller-icon">🏪</div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <h2>Stay Updated with Shopora</h2>
+      <p>Discover new arrivals, products and exciting updates.</p>
+      <form id="newsletterForm">
+        <input type="email" id="emailInput" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p id="newsletterMessage"></p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo footer-logo">Shop<span>ora</span><small>.</small></a>
+        <p>Your marketplace for discovering products from multiple sellers.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+      </div>
+      <div>
+        <h3>Sell with us</h3>
+        <a href="#seller">Become a Seller</a>
+        <a href="#seller">Seller Information</a>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <a href="#footer">Contact Us</a>
+        <a href="#footer">Privacy Policy</a>
+        <a href="#footer">Terms & Conditions</a>
+      </div>
+    </div>
+    <div class="footer-bottom" id="footer">
+      © <span id="year"></span> Shopora. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+  </html>
+  
