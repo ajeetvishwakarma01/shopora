@@ -159,5 +159,126 @@ function renderProducts() {
 
   document.getElementById("productSubtitle").textContent =
     filtered.length + " products found";
-                                        }
+ 
+// Advanced Product Filters
+
+const filterCategory =
+  document.getElementById("filterCategory");
+
+const filterPrice =
+  document.getElementById("filterPrice");
+
+filterCategory.addEventListener("change", () => {
+  activeCategory = filterCategory.value;
+
+  document.querySelectorAll(".category-card")
+    .forEach(card => {
+      card.classList.toggle(
+        "active",
+        card.dataset.category === activeCategory
+      );
+    });
+
+  renderProducts();
+});
+
+filterPrice.addEventListener("change", () => {
+  activePrice = filterPrice.value;
+  renderProducts();
+});
+
+document.getElementById("clearFilters")
+  .addEventListener("click", () => {
+
+    activeCategory = "All";
+    activePrice = "all";
+    searchText = "";
+
+    searchInput.value = "";
+    filterCategory.value = "All";
+    filterPrice.value = "all";
+    sortSelect.value = "default";
+
+    document.querySelectorAll(".category-card")
+      .forEach(card => {
+        card.classList.toggle(
+          "active",
+          card.dataset.category === "All"
+        );
+      });
+
+    renderProducts();
+    showToast("All filters cleared!");
+  });
+
+// Product Details
+
+productsGrid.addEventListener("click", event => {
+
+  const button = event.target.closest("[data-details]");
+
+  if (!button) return;
+
+  const id = Number(button.dataset.details);
+  const product = products.find(p => p.id === id);
+
+  if (!product) return;
+
+  openModal(`
+    <span class="eyebrow">PRODUCT DETAILS</span>
+
+    <div class="details-layout">
+
+      <div>
+        <img class="details-image"
+             src="${escapeHTML(product.image)}"
+             alt="${escapeHTML(product.name)}">
+      </div>
+
+      <div class="details-info">
+
+        <span class="product-category">
+          ${escapeHTML(product.category)}
+        </span>
+
+        <h2>${escapeHTML(product.name)}</h2>
+
+        <div class="details-price">
+          ${formatPrice(product.price)}
+        </div>
+
+        <p class="details-description">
+          Discover this product on Shopora.
+          Explore quality products from multiple sellers.
+        </p>
+
+        <p><b>Seller:</b> ${escapeHTML(product.seller)}</p>
+
+        <button class="primary-btn"
+                id="detailsAddCart">
+          Add to Cart
+        </button>
+
+      </div>
+    </div>
+  `);
+
+  document.getElementById("detailsAddCart")
+    .addEventListener("click", () => {
+
+      const existing = cart.find(item => item.id === id);
+
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({ id, quantity: 1 });
+      }
+
+      saveData();
+      updateCartCount();
+      closeModal();
+      showToast("Product added to cart!");
+    });
+});
+        }
     
